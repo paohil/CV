@@ -42,64 +42,52 @@ navigationLinks.forEach((link) => {
 });
 
 window.addEventListener("popstate", () => showPage(location.hash.slice(1), true));
-// in-page links such as "Hire me" (#contact) switch sections too
+// plain #section links switch sections too
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1), true));
 showPage(location.hash.slice(1), false);
 
 
-// ---------- resume modal ----------
-const resumeModal = document.querySelector("[data-resume-modal]");
-const resumeOpenBtn = document.querySelector("[data-resume-open]");
-const resumeCloseBtn = document.querySelector("[data-resume-close]");
+// ---------- image pop-ups (resume + certificates) ----------
+let lastTrigger = null;
 
-const openResume = function () {
-  resumeModal.hidden = false;
+const openModal = function (modal, trigger) {
+  lastTrigger = trigger;
+  modal.hidden = false;
   document.body.style.overflow = "hidden";
-  resumeCloseBtn.focus();
+  modal.querySelector(".close").focus();
 };
 
-const closeResume = function () {
-  resumeModal.hidden = true;
+const closeModal = function (modal) {
+  modal.hidden = true;
   document.body.style.overflow = "";
-  resumeOpenBtn.focus();
+  if (lastTrigger) lastTrigger.focus();
 };
 
-resumeOpenBtn.addEventListener("click", openResume);
-resumeCloseBtn.addEventListener("click", closeResume);
-resumeModal.addEventListener("click", (event) => { if (event.target === resumeModal) closeResume(); });
+document.querySelectorAll(".modal").forEach((modal) => {
+  modal.querySelector(".close").addEventListener("click", () => closeModal(modal));
+  modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(modal); });
+});
+
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !resumeModal.hidden) closeResume();
+  if (event.key !== "Escape") return;
+  document.querySelectorAll(".modal:not([hidden])").forEach(closeModal);
 });
 
+// resume
+const resumeModal = document.querySelector("[data-resume-modal]");
+document.querySelector("[data-resume-open]").addEventListener("click", function () { openModal(resumeModal, this); });
 
-// ---------- portfolio filter ----------
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-select-value]");
-const filterBtns = document.querySelectorAll("[data-filter-btn]");
-const filterItems = document.querySelectorAll("[data-filter-item]");
+// certificates: one viewer, filled with whichever thumbnail was clicked
+const certModal = document.querySelector("[data-cert-modal]");
+const certImg = document.querySelector("[data-cert-modal-img]");
+const certCaption = document.querySelector("[data-cert-modal-caption]");
 
-const filterFunc = function (category) {
-  filterItems.forEach((item) => {
-    item.classList.toggle("active", category === "all" || item.dataset.category === category);
-  });
-  filterBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.filterBtn === category));
-};
-
-select.addEventListener("click", function () { this.classList.toggle("active"); });
-
-selectItems.forEach((item) => {
-  item.addEventListener("click", function () {
-    selectValue.innerText = this.innerText;
-    select.classList.remove("active");
-    filterFunc(this.dataset.selectItem);
-  });
-});
-
-filterBtns.forEach((btn) => {
+document.querySelectorAll("[data-cert-open]").forEach((btn) => {
   btn.addEventListener("click", function () {
-    selectValue.innerText = this.innerText;
-    filterFunc(this.dataset.filterBtn);
+    certImg.src = this.dataset.certSrc;
+    certImg.alt = this.dataset.certTitle + " certificate";
+    certCaption.textContent = this.dataset.certTitle;
+    openModal(certModal, this);
   });
 });
 
