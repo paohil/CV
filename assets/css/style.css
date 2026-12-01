@@ -2538,3 +2538,15 @@ button:focus-visible {
 
 @media (max-width: 767px) { .cs-facts div:last-child { grid-column: 1 / -1; } }
 .cs-facts dd a { overflow-wrap: normal; }
+
+.project-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+  margin: 6px 0 0 10px;
+  transition: gap var(--transition-1);
+}
+
+.project-item > a:hover .project-cta { gap: 9px; }
