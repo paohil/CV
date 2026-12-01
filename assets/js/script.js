@@ -42,6 +42,8 @@ navigationLinks.forEach((link) => {
 });
 
 window.addEventListener("popstate", () => showPage(location.hash.slice(1), true));
+// in-page links such as "Hire me" (#contact) switch sections too
+window.addEventListener("hashchange", () => showPage(location.hash.slice(1), true));
 showPage(location.hash.slice(1), false);
 
 
