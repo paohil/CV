@@ -2406,3 +2406,5 @@ button:focus-visible {
   border: 1px solid hsla(45, 100%, 72%, 0.4); border-radius: 6px; padding: 3px 8px;
 }
 .project-links a + a { margin-left: 0; }
+
+button.cert-verify { background: none; font: inherit; cursor: pointer; }
