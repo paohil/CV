@@ -45,7 +45,7 @@
 <!-- /wp:separator -->
 
 <!-- wp:paragraph {"className":"concept-note","fontSize":"small"} -->
-<p class="concept-note has-small-font-size">Concept theme by <a href="https://paohil.github.io/CV/">Paolo Miguel Hildawa</a>. Brightside Dental is a fictional business.</p>
+<p class="concept-note has-small-font-size">Concept theme by <a href="https://paolohildawa.com/">Paolo Miguel Hildawa</a>. Brightside Dental is a fictional business.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

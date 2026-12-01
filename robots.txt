@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paohil.github.io/CV/sitemap.xml
+Sitemap: https://paolohildawa.com/sitemap.xml
