@@ -1,180 +1,118 @@
 'use strict';
 
-
-
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
-
-
-
-// sidebar variables
+// ---------- sidebar toggle (mobile) ----------
 const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
-}
-
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-
-  testimonialsItem[i].addEventListener("click", function () {
-
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-    testimonialsModalFunc();
-
-  });
-
-}
-
-// add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
-
-document.addEventListener("DOMContentLoaded", function() {
-  const modal = document.getElementById("resumeModal");
-  const btn = document.getElementById("viewResumeBtn");
-  const span = document.querySelector(".close");
-
-  btn.onclick = function() {
-    modal.style.display = "block";
-  }
-
-  span.onclick = function() {
-    modal.style.display = "none";
-  }
-
-  window.onclick = function(event) {
-    if (event.target == modal) {
-      modal.style.display = "none";
-    }
-  }
+sidebarBtn.addEventListener("click", function () {
+  const open = sidebar.classList.toggle("active");
+  sidebarBtn.setAttribute("aria-expanded", String(open));
+  sidebarBtn.querySelector("span").textContent = open ? "Hide Contacts" : "Show Contacts";
 });
 
 
-// custom select variables
+// ---------- page navigation (with #hash deep links) ----------
+const navigationLinks = document.querySelectorAll("[data-nav-link]");
+const pages = document.querySelectorAll("[data-page]");
+const pageNames = Array.from(pages, (page) => page.dataset.page);
+
+const showPage = function (name, scroll) {
+  if (!pageNames.includes(name)) name = "about";
+  pages.forEach((page) => page.classList.toggle("active", page.dataset.page === name));
+  navigationLinks.forEach((link) => {
+    const isActive = link.dataset.navLink === name;
+    link.classList.toggle("active", isActive);
+    if (isActive) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (scroll) window.scrollTo(0, 0);
+};
+
+navigationLinks.forEach((link) => {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    const name = this.dataset.navLink;
+    history.pushState(null, "", "#" + name);
+    showPage(name, true);
+  });
+});
+
+window.addEventListener("popstate", () => showPage(location.hash.slice(1), true));
+showPage(location.hash.slice(1), false);
+
+
+// ---------- resume modal ----------
+const resumeModal = document.querySelector("[data-resume-modal]");
+const resumeOpenBtn = document.querySelector("[data-resume-open]");
+const resumeCloseBtn = document.querySelector("[data-resume-close]");
+
+const openResume = function () {
+  resumeModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  resumeCloseBtn.focus();
+};
+
+const closeResume = function () {
+  resumeModal.hidden = true;
+  document.body.style.overflow = "";
+  resumeOpenBtn.focus();
+};
+
+resumeOpenBtn.addEventListener("click", openResume);
+resumeCloseBtn.addEventListener("click", closeResume);
+resumeModal.addEventListener("click", (event) => { if (event.target === resumeModal) closeResume(); });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !resumeModal.hidden) closeResume();
+});
+
+
+// ---------- portfolio filter ----------
 const select = document.querySelector("[data-select]");
 const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
-  });
-}
-
-// filter variables
+const selectValue = document.querySelector("[data-select-value]");
+const filterBtns = document.querySelectorAll("[data-filter-btn]");
 const filterItems = document.querySelectorAll("[data-filter-item]");
 
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-
-  }
-
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
+const filterFunc = function (category) {
+  filterItems.forEach((item) => {
+    item.classList.toggle("active", category === "all" || item.dataset.category === category);
   });
+  filterBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.filterBtn === category));
+};
 
-}
+select.addEventListener("click", function () { this.classList.toggle("active"); });
+
+selectItems.forEach((item) => {
+  item.addEventListener("click", function () {
+    selectValue.innerText = this.innerText;
+    select.classList.remove("active");
+    filterFunc(this.dataset.selectItem);
+  });
+});
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", function () {
+    selectValue.innerText = this.innerText;
+    filterFunc(this.dataset.filterBtn);
+  });
+});
 
 
-
-// Select form, inputs, and button
+// ---------- contact form ----------
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
+const formStatus = document.querySelector("[data-form-status]");
 
-// Function to check form validation
-const checkFormValidation = () => {
-  if (form.checkValidity()) {
-    formBtn.removeAttribute("disabled");
-  } else {
-    formBtn.setAttribute("disabled", "");
-  }
+const checkFormValidation = function () {
+  formBtn.disabled = !form.checkValidity();
 };
 
-// Add event listener to all form input fields
-formInputs.forEach(input => input.addEventListener("input", checkFormValidation));
+formInputs.forEach((input) => input.addEventListener("input", checkFormValidation));
+checkFormValidation();
 
-// Optionally, run validation on page load to handle pre-filled inputs
-document.addEventListener("DOMContentLoaded", checkFormValidation);
-
-
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
-
-  });
+// FormSubmit redirects back with ?sent=1 after a successful submission
+if (new URLSearchParams(location.search).has("sent")) {
+  formStatus.hidden = false;
+  history.replaceState(null, "", location.pathname + "#contact");
 }

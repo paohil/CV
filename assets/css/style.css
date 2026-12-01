@@ -852,7 +852,8 @@ margin-top: 20px;
 
 .timeline { margin-bottom: 30px; }
 
-.timeline .title-wrapper {
+.timeline .title-wrapper,
+.skills-section .title-wrapper {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -1958,4 +1959,214 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .timeline-text { max-width: 700px; }
 
+}
+
+
+
+/*-----------------------------------*\
+  #2026 UPDATES
+\*-----------------------------------*/
+
+.navbar-link { display: block; }
+
+/* stats row */
+.stats { margin-bottom: 35px; }
+
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stats-item {
+  background: var(--border-gradient-onyx);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  padding: 18px 15px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-item::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.stats-number {
+  display: block;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-1);
+  font-weight: var(--fw-600);
+  line-height: 1.2;
+}
+
+.stats-label {
+  display: block;
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .stats-list { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ionicon service icons, sized like the SVG icons */
+.service-icon-ion {
+  display: flex;
+  justify-content: center;
+  font-size: 40px;
+  color: var(--orange-yellow-crayola);
+}
+
+/* resume bullets */
+.timeline-bullets {
+  list-style: disc;
+  padding-left: 18px;
+}
+
+.timeline-bullets li { margin-bottom: 6px; }
+
+/* skills */
+.skills-section { margin-bottom: 30px; }
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+@media (min-width: 768px) {
+  .skill-groups { grid-template-columns: 1fr 1fr; }
+}
+
+.skill-group {
+  background: var(--border-gradient-onyx);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  padding: 18px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.skill-group::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.skill-group-title { margin-bottom: 12px; }
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags li {
+  color: var(--light-gray);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* resume modal */
+.resume-buttons { flex-wrap: wrap; gap: 12px; }
+
+.modal { z-index: 100; padding: 60px 16px 30px; background-color: rgba(0, 0, 0, 0.8); }
+
+.modal:not([hidden]) { display: block; }
+
+.resume-modal-img {
+  display: block;
+  margin: auto;
+  max-width: min(900px, 100%);
+  height: auto;
+}
+
+.close {
+  top: 10px;
+  right: 20px;
+  background: none;
+  line-height: 1;
+}
+
+/* portfolio process strip */
+.process { margin-bottom: 30px; }
+
+.process-title { margin-bottom: 15px; }
+
+.process-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  counter-reset: step;
+  margin-bottom: 12px;
+}
+
+.process-list li {
+  counter-increment: step;
+  color: var(--white-2);
+  font-size: var(--fs-7);
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.process-list li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-600);
+}
+
+.process-text {
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+}
+
+.project-desc {
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-300);
+  margin: 4px 0 0 10px;
+}
+
+/* contact form extras */
+.form-honeypot { display: none !important; }
+
+.form-status {
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-6);
+  margin-bottom: 15px;
+}
+
+/* visible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 2px;
 }
