@@ -1,0 +1,24 @@
+<section class="section search">
+  <div class="container">
+    <h1>{{ 'general.search' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+      <label class="visually-hidden" for="search-input">{{ 'general.search' | t }}</label>
+      <input id="search-input" type="search" name="q" value="{{ search.terms | escape }}">
+      <button class="button" type="submit">{{ 'general.search' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      <ul class="product-grid" role="list">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}<li>{% render 'product-card', product: item %}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "section"
+}
+{% endschema %}

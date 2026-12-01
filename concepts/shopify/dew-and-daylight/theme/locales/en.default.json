@@ -1,0 +1,36 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "announcement": "Announcement",
+    "main_menu": "Main menu",
+    "footer_menu": "Footer menu",
+    "cart": "Cart",
+    "view_all": "View all",
+    "empty_collection": "No products yet.",
+    "contact": "Contact",
+    "not_found": "Page not found",
+    "search": "Search"
+  },
+  "products": {
+    "regular_price": "Regular price",
+    "sale_price": "Sale price",
+    "on_sale": "Sale",
+    "quantity": "Quantity",
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "cart": {
+    "title": "Your cart",
+    "subtotal": "Subtotal",
+    "checkout": "Check out",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping"
+  }
+}

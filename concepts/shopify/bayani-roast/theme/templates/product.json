@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "b0": {
+          "type": "title",
+          "settings": {}
+        },
+        "b1": {
+          "type": "price",
+          "settings": {}
+        },
+        "b2": {
+          "type": "roast_meter",
+          "settings": {}
+        },
+        "b3": {
+          "type": "description",
+          "settings": {}
+        },
+        "b4": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b5": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Brewing tips",
+            "content": "<p>Best 7–21 days after roast. Try 1:16 coffee to water for filter, 1:2 for espresso.</p>"
+          }
+        },
+        "b6": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>Roasted Monday and Thursday, shipped within 24 hours. Free shipping over ₱2,500.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

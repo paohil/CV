@@ -2392,3 +2392,17 @@ button:focus-visible {
 }
 
 .about-headline span { display: inline; }
+
+/* concept projects */
+.concept-intro { color: hsl(0, 0%, 88%); font-size: var(--fs-6); line-height: 1.7; margin: -6px 0 22px; max-width: 720px; }
+.concept-platform { display: flex; align-items: center; gap: 8px; color: var(--light-gray); font-size: var(--fs-6); font-weight: var(--fw-500); margin: 0 0 14px; }
+.concept-platform ion-icon { color: var(--orange-yellow-crayola); font-size: 18px; }
+.concept-list { margin-bottom: 34px; }
+@media (min-width: 1024px) { .concept-list { grid-template-columns: repeat(3, 1fr); } }
+.concept-tag {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  background: hsla(0, 0%, 7%, 0.82); color: var(--orange-yellow-crayola);
+  font-size: 11px; font-weight: var(--fw-600); letter-spacing: 0.04em;
+  border: 1px solid hsla(45, 100%, 72%, 0.4); border-radius: 6px; padding: 3px 8px;
+}
+.project-links a + a { margin-left: 0; }

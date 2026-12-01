@@ -1,0 +1,18 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "about": "Gentle, fragrance-free skincare made for humid days.",
+        "menu": "footer",
+        "contact": "care@example.com · Makati",
+        "note": "Concept theme by Paolo Miguel Hildawa · Dew & Daylight is a fictional brand."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

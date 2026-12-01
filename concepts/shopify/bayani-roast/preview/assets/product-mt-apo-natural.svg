@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700"><rect width="560" height="700" fill="#EFE6DA"/>
+<ellipse cx="280" cy="640" rx="170" ry="22" fill="#2B1D14" opacity=".12"/>
+<path d="M150 140h260l22 480c1 12-8 22-20 22H148c-12 0-21-10-20-22z" fill="#6F8F5A"/>
+<path d="M150 140h260l4 40H146z" fill="#000" opacity=".12"/>
+<path d="M170 110h220v40H170z" fill="#6F8F5A"/><path d="M170 110h220" stroke="#000" stroke-opacity=".25" stroke-width="4"/>
+<rect x="185" y="250" width="190" height="250" rx="12" fill="#FBF6EE"/>
+<circle cx="280" cy="310" r="34" fill="#2B1D14"/><path d="M280 285c-10 12-10 38 0 50M280 285c10 12 10 38 0 50" stroke="#FBF6EE" stroke-width="5" fill="none"/>
+<text x="280" y="382" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#2B1D14">Mt. Apo</text>
+<text x="280" y="412" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="3" fill="#7A6455">LIGHT ROAST</text>
+<g fill="#2B1D14"><rect x="214" y="440" width="20" height="8" rx="4" opacity="1"/><rect x="242" y="440" width="20" height="8" rx="4" opacity="1"/><rect x="270" y="440" width="20" height="8" rx="4" opacity="0.25"/><rect x="298" y="440" width="20" height="8" rx="4" opacity="0.25"/><rect x="326" y="440" width="20" height="8" rx="4" opacity="0.25"/></g>
+<text x="280" y="476" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#7A6455">250 G · WHOLE BEAN</text></svg>

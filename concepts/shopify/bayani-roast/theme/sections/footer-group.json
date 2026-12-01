@@ -1,0 +1,18 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "about": "Specialty coffee from Philippine farms, roasted in small batches in Quezon City.",
+        "menu": "footer",
+        "contact": "hello@example.com · Quezon City",
+        "note": "Concept theme by Paolo Miguel Hildawa · Bayani Roast is a fictional brand."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

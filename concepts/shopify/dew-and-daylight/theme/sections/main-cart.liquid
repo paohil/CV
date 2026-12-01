@@ -1,0 +1,37 @@
+<section class="section cart">
+  <div class="container container--narrow">
+    <h1>{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart__form">
+        <ul class="cart__items" role="list">
+          {%- for item in cart.items -%}
+            <li class="cart__item">
+              {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title }}
+              <div>
+                <a href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="muted">{{ item.variant.title }}</p>{%- endunless -%}
+                <label class="visually-hidden" for="qty-{{ forloop.index }}">{{ 'products.quantity' | t }}</label>
+                <input class="qty" id="qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+              </div>
+              <p>{{ item.final_line_price | money }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="cart__footer">
+          <p class="cart__total">{{ 'cart.subtotal' | t }}: {{ cart.total_price | money_with_currency }}</p>
+          <button class="button" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        </div>
+      </form>
+    {%- else -%}
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section"
+}
+{% endschema %}

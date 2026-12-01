@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "b0": {
+          "type": "title",
+          "settings": {}
+        },
+        "b1": {
+          "type": "price",
+          "settings": {}
+        },
+        "b2": {
+          "type": "description",
+          "settings": {}
+        },
+        "b3": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b4": {
+          "type": "specs",
+          "settings": {}
+        },
+        "b5": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Handmade variation",
+            "content": "<p>Each piece is made by hand, so size and glaze vary slightly from the photos.</p>"
+          }
+        },
+        "b6": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>Packed in recycled paper and shipped in 3–5 days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

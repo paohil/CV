@@ -1,0 +1,18 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "about": "Handmade stoneware from our studio in Pampanga.",
+        "menu": "footer",
+        "contact": "studio@example.com · Pampanga",
+        "note": "Concept theme by Paolo Miguel Hildawa · Luwad Ceramics is a fictional brand."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

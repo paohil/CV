@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Philippine specialty coffee",
+        "heading": "Roasted in small batches, <em>shipped the same week.</em>",
+        "text": "Single-origin beans from Philippine farms, roasted every Monday and Thursday in Quezon City.",
+        "button_label": "Shop coffee",
+        "button_link": "#products",
+        "button2_label": "Brew guide",
+        "button2_link": "#brew",
+        "art": "hero-art.svg",
+        "layout": "split"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "This week's roasts",
+        "heading": "Fresh off the roaster",
+        "collection": "all",
+        "limit": 4
+      }
+    },
+    "brew": {
+      "type": "steps",
+      "settings": {
+        "eyebrow": "Brew guide",
+        "heading": "The perfect pour-over in 4 steps",
+        "text": "All you need is a dripper, a kettle and 4 minutes.",
+        "style": "timeline"
+      },
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "label": "0:00",
+            "title": "Grind 18 g",
+            "text": "Medium-fine, like table salt. Rinse the filter with hot water."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "label": "0:30",
+            "title": "Bloom",
+            "text": "Pour 40 g of water at 93 °C and let the coffee bubble for 30 seconds."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "label": "1:00",
+            "title": "Pour slowly",
+            "text": "Add water in slow circles until you reach 300 g."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "label": "3:30",
+            "title": "Enjoy",
+            "text": "Swirl, pour and taste how the cup changes as it cools."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "art": "story-art.svg",
+        "image_position": "left",
+        "eyebrow": "Our farmers",
+        "heading": "Fair prices, traceable beans",
+        "text": "<p>We buy directly from 14 farming families in Benguet, Batangas and Davao, and pay above fair-trade prices for every harvest.</p>",
+        "button_label": "Meet the farms",
+        "button_link": "#"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "From our subscribers"
+      },
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The freshest beans I've bought in Manila. The Mt. Apo tastes like strawberries.",
+            "author": "Aya, Pasig"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Fast delivery and the brew guide actually made my pour-overs better.",
+            "author": "Miguel, Cebu"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 4,
+            "quote": "Barako for mornings, Sierra Madre for afternoons. Perfect pair.",
+            "author": "Rhea, Makati"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get first dibs on new roasts",
+        "text": "One short email when a new harvest lands. No spam."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "brew",
+    "story",
+    "reviews",
+    "newsletter"
+  ]
+}

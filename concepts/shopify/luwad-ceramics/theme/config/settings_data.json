@@ -1,0 +1,12 @@
+{
+  "current": {
+    "color_background": "#F2EEE8",
+    "color_surface": "#FAF8F5",
+    "color_text": "#2F2A25",
+    "color_muted": "#6F665C",
+    "color_accent": "#5E6B4E",
+    "color_on_accent": "#FFFFFF",
+    "color_line": "#DDD5CA",
+    "radius": 0
+  }
+}

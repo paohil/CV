@@ -1,0 +1,13 @@
+<section class="section not-found">
+  <div class="container container--narrow">
+    <h1>{{ 'general.not_found' | t }}</h1>
+    <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "section"
+}
+{% endschema %}

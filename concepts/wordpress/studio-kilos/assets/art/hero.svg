@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" role="img"><rect width="560" height="520" rx="28" fill="#1A1A1C"/>
+<g opacity=".18" stroke="#D7FF3A" stroke-width="10"><path d="M-40 420L200-40M20 460L280-40M80 500L360-40M140 560L440-40M200 600L520-40"/></g>
+<circle cx="290" cy="290" r="170" fill="#D7FF3A"/>
+<g transform="translate(190 140)"><path d="M100 0c-44 0-62 26-62 52 0 16 8 26 14 32-30 22-50 56-50 96 0 64 44 110 98 110s98-46 98-110c0-40-20-74-50-96 6-6 14-16 14-32 0-26-18-52-62-52zm0 30c26 0 34 12 34 22s-6 16-10 20c-8-2-16-3-24-3s-16 1-24 3c-4-4-10-10-10-20s8-22 34-22z" fill="#0F0F10"/>
+<text x="100" y="205" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="46" font-weight="900" fill="#D7FF3A">16</text><text x="100" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#D7FF3A" letter-spacing="3">KG</text></g>
+<g fill="#F4F4F0"><rect x="40" y="440" width="120" height="10" rx="5"/><rect x="40" y="460" width="80" height="10" rx="5" opacity=".5"/></g>
+<g transform="translate(420 60)" fill="none" stroke="#F4F4F0" stroke-width="4"><circle cx="40" cy="40" r="34"/><path d="M40 18v22l14 10" stroke-linecap="round"/></g></svg>

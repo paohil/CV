@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Handmade in Pampanga",
+        "heading": "Everyday ceramics, shaped by hand.",
+        "text": "Small-batch stoneware for the table, thrown, glazed and fired in our studio.",
+        "button_label": "Shop the collection",
+        "button_link": "#products",
+        "button2_label": "Our process",
+        "button2_link": "#process",
+        "art": "hero-art.svg",
+        "layout": "split"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "New from the kiln",
+        "heading": "The table collection",
+        "collection": "all",
+        "limit": 4
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "art": "story-art.svg",
+        "image_position": "left",
+        "eyebrow": "The studio",
+        "heading": "Every piece passes through our hands twelve times",
+        "text": "<p>From wedging the clay to the final glaze firing, each piece takes about three weeks to make. Small marks and variations are part of the craft.</p>",
+        "button_label": "Visit the studio",
+        "button_link": "#"
+      }
+    },
+    "care": {
+      "type": "steps",
+      "settings": {
+        "eyebrow": "Care guide",
+        "heading": "Made to be used every day",
+        "text": "",
+        "style": "minimal"
+      },
+      "blocks": {
+        "c1": {
+          "type": "step",
+          "settings": {
+            "title": "Wash gently",
+            "text": "Most pieces are dishwasher safe. Hand washing keeps glazes looking new for longer."
+          }
+        },
+        "c2": {
+          "type": "step",
+          "settings": {
+            "title": "Avoid shocks",
+            "text": "Let pieces warm up before pouring in boiling water, and don't move them straight from the fridge to the oven."
+          }
+        },
+        "c3": {
+          "type": "step",
+          "settings": {
+            "title": "Embrace the marks",
+            "text": "Fine crazing and speckles are natural in handmade stoneware and won't affect use."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "In our customers' homes"
+      },
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The Daily Bowls are the first thing everyone asks about at dinner.",
+            "author": "Carla, Quezon City"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Beautifully packed and even nicer in person.",
+            "author": "Noel, Baguio"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "My morning coffee tastes better in the Kape Mug. I'm sure of it.",
+            "author": "Ina, Cebu"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Hear when the kiln opens",
+        "text": "We release new pieces in small batches. Be the first to know."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "story",
+    "care",
+    "reviews",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Clean skincare for humid days",
+        "heading": "Skin that feels like a slow morning.",
+        "text": "Gentle, fragrance-free formulas made for tropical weather, tested on sensitive skin.",
+        "button_label": "Shop the routine",
+        "button_link": "#products",
+        "button2_label": "Find your routine",
+        "button2_link": "#routine",
+        "art": "hero-art.svg",
+        "layout": "stacked"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Bestsellers",
+        "heading": "The daily essentials",
+        "collection": "all",
+        "limit": 4
+      }
+    },
+    "routine": {
+      "type": "steps",
+      "settings": {
+        "eyebrow": "Your routine",
+        "heading": "Morning light, evening reset",
+        "text": "Four steps, two minutes, morning and night.",
+        "style": "cards"
+      },
+      "blocks": {
+        "r1": {
+          "type": "step",
+          "settings": {
+            "label": "AM",
+            "title": "Morning Dew Serum",
+            "text": "Two drops on clean skin to even tone and control shine."
+          }
+        },
+        "r2": {
+          "type": "step",
+          "settings": {
+            "label": "AM",
+            "title": "Daylight SPF 50",
+            "text": "The last step every morning, even on cloudy days."
+          }
+        },
+        "r3": {
+          "type": "step",
+          "settings": {
+            "label": "PM",
+            "title": "Evening Reset Oil",
+            "text": "Press in three drops after cleansing to smooth overnight."
+          }
+        },
+        "r4": {
+          "type": "step",
+          "settings": {
+            "label": "PM",
+            "title": "Cloud Cream",
+            "text": "Seal everything in and wake up with soft skin."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "art": "story-art.svg",
+        "image_position": "right",
+        "eyebrow": "Our promise",
+        "heading": "Kind to skin, honest on the label",
+        "text": "<p>No fragrance, no essential oils and no guesswork. Every formula lists its active ingredients and percentages up front.</p>",
+        "button_label": "Read our ingredient list",
+        "button_link": "#"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "Loved by sensitive skin"
+      },
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The first sunscreen that doesn't melt off my face in Manila traffic.",
+            "author": "Bea, Taguig"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Cloud Cream calmed my redness in a week.",
+            "author": "Lia, Iloilo"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Simple routine, clear labels. Exactly what I wanted.",
+            "author": "Joy, Davao"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "10% off your first routine",
+        "text": "Join our list for skincare tips and early access to new launches."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "routine",
+    "story",
+    "reviews",
+    "newsletter"
+  ]
+}

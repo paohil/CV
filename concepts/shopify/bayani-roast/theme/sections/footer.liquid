@@ -1,0 +1,58 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__logo">{{ shop.name }}</p>
+      <p class="site-footer__about">{{ section.settings.about }}</p>
+    </div>
+    <nav aria-label="{{ 'general.footer_menu' | t }}">
+      <ul role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div>
+      <p class="site-footer__heading">{{ 'general.contact' | t }}</p>
+      <p>{{ section.settings.contact }}</p>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    <p class="concept-note">{{ section.settings.note }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about",
+      "label": "About text"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "contact",
+      "label": "Contact details"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print"
+    }
+  ]
+}
+{% endschema %}
