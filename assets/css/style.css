@@ -2587,16 +2587,6 @@ button:focus-visible {
 
 @media (min-width: 1250px) { .open-badge { display: flex; width: max-content; margin: 10px auto 0; } }
 
-.about-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  margin-top: 5px;
-}
-
-.about-cta .resume-btn { color: var(--orange-yellow-crayola); border-color: var(--orange-yellow-crayola); }
-.about-cta .resume-btn:hover { background: var(--orange-yellow-crayola); color: var(--smoky-black); }
 
 .cs-results {
   display: grid;
