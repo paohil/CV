@@ -2170,3 +2170,371 @@ button:focus-visible {
   outline: 2px solid var(--orange-yellow-crayola);
   outline-offset: 2px;
 }
+
+
+/*-----------------------------------*\
+  #CASE STUDIES, TESTIMONIALS, PORTFOLIO EXTRAS
+\*-----------------------------------*/
+
+/* portfolio card extras */
+
+.project-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0 10px;
+}
+
+.project-scores li {
+  color: var(--light-gray);
+  font-size: 11px;
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.project-scores b { color: var(--orange-yellow-crayola); font-weight: var(--fw-500); }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 10px 0 0 10px;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+}
+
+.project-links a:hover { text-decoration: underline; }
+
+.project-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-size: 11px;
+  font-weight: var(--fw-600);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+.portfolio-note {
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-300);
+  margin-top: 25px;
+}
+
+/* testimonials */
+.testimonials { margin-bottom: 35px; }
+
+.testimonials-title { margin-bottom: 20px; }
+
+.testimonial-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .testimonial-list { grid-template-columns: 1fr 1fr; }
+}
+
+.testimonial-card {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  padding: 22px;
+  z-index: 1;
+}
+
+.testimonial-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.testimonial-quote {
+  color: var(--white-2);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-400);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.testimonial-quote::before { content: "\201C"; color: var(--orange-yellow-crayola); font-size: 28px; line-height: 0; vertical-align: -10px; margin-right: 4px; }
+
+.testimonial-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-initials {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-gradient-onyx);
+  box-shadow: var(--shadow-1);
+  color: var(--orange-yellow-crayola);
+  font-weight: var(--fw-600);
+}
+
+.testimonial-name { color: var(--white-2); font-size: var(--fs-6); font-weight: var(--fw-500); }
+
+.testimonial-name a:hover { text-decoration: underline; }
+
+.testimonial-role { color: var(--light-gray-70); font-size: var(--fs-8); font-weight: var(--fw-300); line-height: 1.4; }
+
+.testimonial-full { margin-top: 15px; }
+
+.testimonial-full summary {
+  cursor: pointer;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+  width: max-content;
+}
+
+.testimonial-full p {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* case study pages */
+.cs-main {
+  display: block;
+  max-width: 980px;
+  margin: 15px 12px 75px;
+}
+
+@media (min-width: 580px) { .cs-main { margin: 40px auto 80px; width: 90%; } }
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  margin-bottom: 18px;
+}
+
+.cs-back:hover { color: var(--orange-yellow-crayola); }
+
+.cs-card {
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 768px) { .cs-card { padding: 40px; } }
+
+.cs-eyebrow {
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.cs-lead {
+  color: var(--light-gray);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-300);
+  line-height: 1.7;
+  max-width: 760px;
+}
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+@media (min-width: 768px) { .cs-facts { grid-template-columns: repeat(3, 1fr); } }
+
+.cs-facts div {
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.cs-facts dt { color: var(--light-gray-70); font-size: var(--fs-8); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.cs-facts dd { color: var(--white-2); font-size: var(--fs-6); margin-top: 3px; overflow-wrap: anywhere; }
+
+.cs-facts a { color: var(--orange-yellow-crayola); }
+
+.cs-shots {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.cs-shot-desktop {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--jet);
+}
+
+.cs-shot-mobile {
+  display: none;
+  position: absolute;
+  right: 3%;
+  bottom: -25px;
+  width: 22%;
+  height: auto;
+  border-radius: 18px;
+  border: 4px solid var(--onyx);
+  box-shadow: var(--shadow-3);
+}
+
+@media (min-width: 580px) { .cs-shot-mobile { display: block; } }
+
+.cs-section { margin-top: 35px; }
+
+.cs-section h2 { margin-bottom: 14px; }
+
+.cs-section > p {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.7;
+  max-width: 760px;
+}
+
+.cs-list { display: grid; gap: 10px; }
+
+.cs-list li {
+  position: relative;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  padding-left: 20px;
+}
+
+.cs-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange-yellow-crayola);
+}
+
+.cs-list strong { color: var(--white-2); font-weight: var(--fw-500); }
+
+.cs-steps {
+  display: grid;
+  gap: 12px;
+  counter-reset: step;
+}
+
+@media (min-width: 768px) { .cs-steps { grid-template-columns: repeat(5, 1fr); } }
+
+.cs-steps li {
+  counter-increment: step;
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.cs-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-600);
+  margin-bottom: 8px;
+}
+
+.cs-step-title { display: block; color: var(--white-2); font-size: var(--fs-6); font-weight: var(--fw-500); margin-bottom: 4px; }
+
+.cs-step-text { display: block; color: var(--light-gray-70); font-size: var(--fs-7); font-weight: var(--fw-300); line-height: 1.5; }
+
+.cs-scores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+@media (min-width: 580px) { .cs-scores { grid-template-columns: repeat(4, 1fr); } }
+
+.cs-score {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.cs-score svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+
+.cs-ring-bg { fill: none; stroke: var(--jet); stroke-width: 3; }
+
+.cs-ring { fill: none; stroke-width: 3; stroke-linecap: round; }
+
+.cs-score-good .cs-ring { stroke: hsl(145, 63%, 49%); }
+.cs-score-ok .cs-ring { stroke: var(--orange-yellow-crayola); }
+.cs-score-bad .cs-ring { stroke: var(--bittersweet-shimmer); }
+
+.cs-score-num {
+  position: absolute;
+  top: 0;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  color: var(--white-2);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-600);
+}
+
+.cs-score-label { color: var(--light-gray); font-size: var(--fs-7); }
+
+.cs-note { color: var(--light-gray-70) !important; font-size: var(--fs-8) !important; margin-top: 15px; }
+
+.cs-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.testimonial-list { align-items: start; }
+.testimonial-name a { color: inherit; }
+
+@media (max-width: 767px) { .cs-facts div:last-child { grid-column: 1 / -1; } }
+.cs-facts dd a { overflow-wrap: normal; }
