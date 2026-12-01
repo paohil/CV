@@ -34,6 +34,10 @@ navigationLinks.forEach((link) => {
     const name = this.dataset.navLink;
     history.pushState(null, "", "#" + name);
     showPage(name, true);
+    // count each section as its own page in GoatCounter
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: location.pathname + "#" + name, title: this.textContent.trim() });
+    }
   });
 });
 
